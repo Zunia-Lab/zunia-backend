@@ -36,7 +36,7 @@ const subscribeSchema = z.object({
   platform: platformSchema,
   pushToken: z.string().min(8).max(4096),
   locale: z.string().min(2).max(16).default("en"),
-  prefs: z.record(z.unknown()).optional(),
+  prefs: z.record(z.string(), z.unknown()).optional(),
   /** Plaintext address is hashed immediately and never stored. */
   chainId: z.string().min(1).max(128),
   address: z.string().min(8).max(128),
